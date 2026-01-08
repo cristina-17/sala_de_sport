@@ -1,12 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using sala_de_sport.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddRazorPages();
 builder.Services.AddDbContext<sala_de_sportContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("sala_de_sportContext") ?? throw new InvalidOperationException("Connection string 'sala_de_sportContext' not found.")));
 
@@ -18,14 +15,13 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     options.Password.RequireUppercase = false;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequiredLength = 4;
-    })
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<sala_de_sportContext>();
+})
+.AddRoles<IdentityRole>()
+.AddEntityFrameworkStores<sala_de_sportContext>();
 
 builder.Services.AddAuthorization(options =>
 {
-    options.AddPolicy("adminPolicy",
-         policy => policy.RequireRole("Admin"));
+    options.AddPolicy("AdminPolicy", policy => policy.RequireRole("Admin"));
 });
 
 builder.Services.AddRazorPages(options =>
@@ -41,13 +37,18 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AuthorizePage("/GymClasses/Delete", "AdminPolicy");
 });
 
+builder.Services.AddControllers().AddJsonOptions(x =>
+   x.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
+
+builder.Services.AddCors(options => {
+    options.AddPolicy("AllowAll", b => b.AllowAnyMethod().AllowAnyHeader().AllowAnyOrigin());
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -56,11 +57,13 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication();
+app.UseCors("AllowAll");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
+app.MapControllers(); 
 
 app.MapGet("/", context => {
     context.Response.Redirect("/GymClasses/Index");
