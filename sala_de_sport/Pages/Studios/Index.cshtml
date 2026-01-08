@@ -1,0 +1,80 @@
+﻿@page "{id:int?}"
+@model sala_de_sport.Pages.Studios.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-page="Create">Create New</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StudioData.Studios.First().NumeSala)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StudioData.Studios.First().Capacitate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.StudioData.Studios)
+        {
+            // Logica pentru selectarea randului (Lab 4)
+            string selectedRow = (item.ID == Model.StudioID) ? "table-success" : "";
+
+            <tr class="@selectedRow">
+                <td>
+                    @Html.DisplayFor(modelItem => item.NumeSala)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Capacitate)
+                </td>
+                <td>
+                    <a asp-page="./Index" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary">Select</a> |
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span> | </span>
+                        <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a>
+                        <span> | </span>
+                        <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.StudioData.GymClasses != null)
+{
+    <hr />
+    <h3>Clase de sport disponibile în sala selectată</h3>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Denumire Clasă</th>
+                <th>Data și Ora</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var clasa in Model.StudioData.GymClasses)
+            {
+                <tr>
+                    <td>@clasa.Nume</td>
+                    <td>@clasa.DataClasa.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,60 @@
+﻿@page
+@model sala_de_sport.Pages.Bookings.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii Programare";
+}
+
+<h1>Detalii Rezervare</h1>
+
+<div>
+    <h4>Informații complete</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Booking.Data)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Booking.Data)
+        </dd>
+
+        @* Detaliile membrului sunt vizibile doar pentru Admin *@
+        @if (User.IsInRole("Admin"))
+        {
+            <dt class="col-sm-3">
+                @Html.DisplayNameFor(model => model.Booking.Member)
+            </dt>
+            <dd class="col-sm-9">
+                @Model.Booking.Member.Nume @Model.Booking.Member.Prenume (@Model.Booking.Member.Email)
+            </dd>
+        }
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Booking.GymClass)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Booking.GymClass.Nume)
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Booking.Trainer)
+        </dt>
+        <dd class="col-sm-9">
+            @Model.Booking.Trainer.Nume @Model.Booking.Trainer.Prenume
+        </dd>
+
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Booking.Studio)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Booking.Studio.NumeSala)
+        </dd>
+    </dl>
+</div>
+<div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-page="./Edit" asp-route-id="@Model.Booking.ID" class="btn btn-warning">Edit</a> @:|
+    }
+    <a asp-page="./Index" class="btn btn-primary">Înapoi la listă</a>
+</div>

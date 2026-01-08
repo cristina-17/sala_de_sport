@@ -1,0 +1,75 @@
+﻿@page
+@model sala_de_sport.Pages.Bookings.IndexModel
+
+@{
+    ViewData["Title"] = "Programări";
+}
+
+<h1>
+    @(User.IsInRole("Admin") ? "Toate Programările (Admin)" : "Programările Mele")
+</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Creare Programare Nouă</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking[0].Data)
+            </th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th>
+                    @Html.DisplayNameFor(model => model.Booking[0].Member)
+                </th>
+            }
+            <th>
+                @Html.DisplayNameFor(model => model.Booking[0].GymClass)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking[0].Trainer)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Booking[0].Studio)
+            </th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Booking)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Data)
+                </td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Member.Nume) @Html.DisplayFor(modelItem => item.Member.Prenume)
+                    </td>
+                }
+                <td>
+                    @Html.DisplayFor(modelItem => item.GymClass.Nume)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Trainer.Nume) @Html.DisplayFor(modelItem => item.Trainer.Prenume)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Studio.NumeSala)
+                </td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@item.ID">Details</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <span> | </span>
+                        <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a>
+                        <span> | </span>
+                        <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
