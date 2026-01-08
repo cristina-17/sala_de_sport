@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:sala_de_sport.Mobile.Views"
+             x:Class="sala_de_sport.Mobile.Views.BookingPage"
+             Title="Rezervările Mele">
+    <Grid RowDefinitions="*, Auto">
+        <ListView x:Name="listView" HasUnevenRows="True" Margin="10">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <StackLayout Orientation="Horizontal" Padding="10">
+                            <StackLayout HorizontalOptions="StartAndExpand">
+                                <Label Text="{Binding GymClass.Nume}" FontAttributes="Bold" />
+                                <Label Text="{Binding Data, StringFormat='{0:dd/MM/yyyy HH:mm}'}" />
+                            </StackLayout>
+                            <Button Text="Șterge" Command="{Binding Source={x:Reference listView}, Path=BindingContext.DeleteCommand}" CommandParameter="{Binding}" BackgroundColor="Red" />
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <Button Grid.Row="1" Text="Rezervă o clasă nouă" Clicked="OnAddBookingClicked" Margin="20" BackgroundColor="Green"/>
+    </Grid>
+</ContentPage>
