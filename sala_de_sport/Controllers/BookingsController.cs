@@ -25,7 +25,9 @@ namespace sala_de_sport.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Booking>>> GetBooking()
         {
-            return await _context.Booking.ToListAsync();
+            return await _context.Booking
+                .Include(b => b.GymClass)
+                .ToListAsync();
         }
 
         // GET: api/Bookings/5
