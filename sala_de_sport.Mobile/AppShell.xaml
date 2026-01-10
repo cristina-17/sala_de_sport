@@ -8,10 +8,18 @@
     Shell.FlyoutBehavior="Disabled"
     Title="sala_de_sport.Mobile">
 
-   
+    <TabBar>
+        <Tab Title="Rezervari">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:BookingPage}"
+                Route="BookingPage" />
+        </Tab>
 
-    <ShellContent
-        Title="Rezervari"
-        ContentTemplate="{DataTemplate views:BookingPage}"
-        Route="BookingPage" />
+        <Tab Title="Favorite">
+            <ShellContent
+                ContentTemplate="{DataTemplate views:FavoritePage}"
+                Route="FavoritePage" />
+        </Tab>
+    </TabBar>
+
 </Shell>

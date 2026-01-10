@@ -21,6 +21,7 @@ namespace sala_de_sport.Controllers
             _context = context;
         }
 
+
         // GET: api/Bookings
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Booking>>> GetBooking()

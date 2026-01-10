@@ -1,6 +1,5 @@
 using sala_de_sport.Mobile.Models;
 using sala_de_sport.Mobile.Data;
-using System.Linq;
 
 namespace sala_de_sport.Mobile.Views;
 
@@ -18,13 +17,14 @@ public partial class BookingEntryPage : ContentPage
         base.OnAppearing();
         try
         {
-            var bookings = await _restService.RefreshDataAsync();
+            var classes = await _restService.GetGymClassesAsync();
 
-            classPicker.ItemsSource = bookings
-                .Select(b => b.GymClass)
-                .Where(g => g != null)
-                .DistinctBy(g => g.ID)
-                .ToList();
+            if (classes.Count == 0)
+            {
+                await DisplayAlert("Info", "Nu exista clase definite in baza de date.", "OK");
+            }
+
+            classPicker.ItemsSource = classes;
         }
         catch (Exception ex)
         {
